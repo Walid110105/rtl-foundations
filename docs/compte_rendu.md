@@ -53,10 +53,10 @@ Résultat : btn_clean monte au cycle 7, soit 4 cycles après le dernier rebond (
 | Outil | Version |
 |---|---|
 | PDK | sky130A (après sak-pdk sky130A ; par défaut : ihp-sg13g2) |
-| Verilator | ??? |
-| Yosys | ??? |
-| GTKWave | ??? |
-| Magic | ??? |
+| Verilator | 5.054 (2026-11-01) |
+| Yosys | 0.71 |
+| GTKWave | 4.0.0-prealpha |
+| Magic | 8.3.706 |
 | KLayout | 0.30.14 |
 | LibreLane | installé dans /foss/tools/bin/librelane |
 | Image Docker | hpretl/iic-osic-tools:latest, téléchargée le 04/12/2026 |
