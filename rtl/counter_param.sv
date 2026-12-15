@@ -16,8 +16,7 @@ module counter_param #(
     if (!rst_n || clr) begin
       count <= '0;
     end else if (en) begin
-      if (count == MAX_V) count <= '0;
-      else                count <= count + 1'b1;
+      count <= count + 1'b1;   // BUG volontaire (Q22) : plus de retour a 0
     end
   end
 
