@@ -32,7 +32,7 @@ Même principe pour `tb_shift_reg` et `tb_debounce_fsm`.
 
 ![Chronogramme du compteur](docs/img/counter.png)
 
-`tick` vaut 1 pendant un seul cycle, quand `count` = 9 ; `clr` remet le compteur à 0 au front suivant ; quand `en` = 0, le compteur se fige.
+Simulation Verilator, de 0 à 550 ns (WIDTH = 4, MAX = 9), vue dans GTKWave. `count` n'avance que sur les fronts montants où `en` = 1, et se fige quand `en` = 0. `tick` vaut 1 quand `count` = 9 **et** `en` = 1 : `count` passe à 9 à 310 ns ; à 320 ns, `en` retombe, donc le compteur reste à 9 et `tick` retombe ; à 340 ns, `en` revient à 1, `tick` remonte, et `count` repart à 0 au front suivant (350 ns).
 
 ## Du code au silicium (SKY130, LibreLane)
 
