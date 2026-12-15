@@ -1,0 +1,8 @@
+{
+  "DESIGN_NAME": "counter_param",
+  "VERILOG_FILES": "dir::../../rtl/counter_param.sv",
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20.0,
+  "FP_CORE_UTIL": 10,
+  "PL_TARGET_DENSITY_PCT": 50
+}
