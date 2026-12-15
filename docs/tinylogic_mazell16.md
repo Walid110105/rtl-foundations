@@ -83,4 +83,10 @@ ou arrête l'exécution.
   de contrôle. C'est la même idée qu'une LUT de FPGA.
 - Le programme et les données sont dans des mémoires séparées (architecture de type **Harvard**).
 
-**La difficulté rencontrée.** … *(à compléter : ce qui t'a bloqué et comment tu l'as résolu)*
+**La difficulté rencontrée.** Le plus dur a été le timing : certains registres se mettaient à jour
+au mauvais moment, et les valeurs arrivaient avec un cycle de décalage. Les sauts m'ont aussi posé
+problème : le PC avançait parfois alors qu'il devait sauter, ce qui sautait des instructions ou créait
+des boucles infinies. Face à un circuit aussi gros qui ne marchait pas, j'ai appris à tester les blocs
+un par un (le PC seul, puis le décodage, puis l'ALU) avant de tout relier, et à suivre une instruction
+cycle par cycle pour trouver où elle se perdait. C'est la même méthode que pour déboguer du RTL en
+simulation : isoler, observer cycle par cycle, corriger.

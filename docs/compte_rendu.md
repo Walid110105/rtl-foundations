@@ -149,3 +149,12 @@ Une marge de hold négative ne se corrige pas en ralentissant l'horloge : le hol
 ### Problèmes rencontrés pendant le flot
 - Erreur sg13g2_stdcell : le terminal était revenu sur la technologie IHP par défaut. Correction : sak-pdk sky130A avant de lancer LibreLane (à refaire dans chaque nouveau terminal).
 - PermissionError sur un lien symbolique : /foss/designs est un dossier Windows partagé, qui refuse les liens symboliques Linux. Correction : lancer le flot dans une copie du projet dans ~/work, à l'intérieur du conteneur.
+
+## Partie 8 — Makefile, CI et README
+
+### Q22 — Casser le compteur et observer la CI
+- Dépôt : https://github.com/Walid110105/rtl-foundations
+- J'ai supprimé le retour à 0 du compteur (commit « test: compteur casse volontairement (Q22) ») et poussé.
+- GitHub a relancé la CI (`make all`) et le commit a pris une **croix rouge**. Dans l'onglet Actions, job `sim`, étape « Lint et simulations », le journal montre l'erreur du testbench : `Assertion failed … count=10 attendu=0`, suivie de l'arrêt de `make`.
+- J'ai annulé le commit avec `git revert` et poussé à nouveau : la coche est redevenue **verte**.
+- C'est le rôle de la CI : attraper une régression automatiquement, avant qu'elle n'atteigne le reste de l'équipe.
