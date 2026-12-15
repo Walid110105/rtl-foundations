@@ -1,0 +1,12 @@
+# ci.yml — à chaque push : lint + 3 simulations sur un serveur GitHub
+name: ci
+on: [push, pull_request]
+jobs:
+  sim:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer Verilator
+        run: sudo apt-get update && sudo apt-get install -y verilator
+      - name: Lint et simulations
+        run: make all
